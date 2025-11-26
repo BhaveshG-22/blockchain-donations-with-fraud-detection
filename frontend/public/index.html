@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Donation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Blockchain Donation Platform</h1>
+            <p class="subtitle">Transparent donations with fraud detection</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('campaigns')">Campaigns</button>
+            <button class="tab-button" onclick="showTab('donate')">Make Donation</button>
+            <button class="tab-button" onclick="showTab('admin')">Admin Dashboard</button>
+            <button class="tab-button" onclick="showTab('blockchain')">Blockchain</button>
+        </nav>
+
+        <!-- Campaigns Tab -->
+        <div id="campaigns-tab" class="tab-content active">
+            <h2>Active Campaigns</h2>
+            <div id="campaigns-list" class="campaigns-grid">
+                <p class="loading">Loading campaigns...</p>
+            </div>
+        </div>
+
+        <!-- Donate Tab -->
+        <div id="donate-tab" class="tab-content">
+            <h2>Make a Donation</h2>
+            <div class="form-container">
+                <form id="donation-form">
+                    <div class="form-group">
+                        <label for="donor-id">Donor ID:</label>
+                        <input type="number" id="donor-id" required min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campaign-select">Campaign:</label>
+                        <select id="campaign-select" required>
+                            <option value="">Select a campaign...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount ($):</label>
+                        <input type="number" id="amount" required min="0.01" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment-method">Payment Method:</label>
+                        <select id="payment-method">
+                            <option value="credit_card">Credit Card</option>
+                            <option value="debit_card">Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="crypto">Cryptocurrency</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Donate Now</button>
+                </form>
+
+                <div id="donation-result" class="result-message"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Tab -->
+        <div id="admin-tab" class="tab-content">
+            <h2>Admin Dashboard</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Donations</h3>
+                    <p class="stat-value" id="total-donations">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Amount</h3>
+                    <p class="stat-value" id="total-amount">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Flagged Donations</h3>
+                    <p class="stat-value red" id="flagged-donations">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Risk Score</h3>
+                    <p class="stat-value" id="avg-risk">-</p>
+                </div>
+            </div>
+
+            <h3>High-Risk Donations</h3>
+            <div id="flagged-list">
+                <p class="loading">Loading flagged donations...</p>
+            </div>
+
+            <div class="admin-actions">
+                <button class="btn btn-warning" onclick="runFraudDetection()">
+                    Run Fraud Detection
+                </button>
+                <button class="btn btn-secondary" onclick="verifyBlockchain()">
+                    Verify Blockchain
+                </button>
+            </div>
+        </div>
+
+        <!-- Blockchain Tab -->
+        <div id="blockchain-tab" class="tab-content">
+            <h2>Blockchain Explorer</h2>
+
+            <div class="blockchain-stats">
+                <div class="stat-card">
+                    <h3>Total Blocks</h3>
+                    <p class="stat-value" id="total-blocks">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Donation Blocks</h3>
+                    <p class="stat-value" id="donation-blocks">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Disbursement Blocks</h3>
+                    <p class="stat-value" id="disbursement-blocks">-</p>
+                </div>
+            </div>
+
+            <h3>Recent Blocks</h3>
+            <div id="blocks-list">
+                <p class="loading">Loading blocks...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
